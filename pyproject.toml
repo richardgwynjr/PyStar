@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=66.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pystar"
+version = "0.1.0"
+description = "A numerical solver for polytropic stellar structure."
+dependencies = ["numpy>=2.0", "matplotlib", "scipy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
