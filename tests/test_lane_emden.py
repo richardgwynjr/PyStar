@@ -12,6 +12,13 @@ from pystar.lane_emden import (
 
 class TestLaneEmden(unittest.TestCase):
 
+    def test_stellar_surface(self):
+        xi, theta, phi = solve_lane_emden(n=1, xi_max=4.0)
+
+        self.assertAlmostEqual(xi[-1], np.pi, places=4)
+        self.assertEqual(theta[-1], 0.0)
+
+
     def test_derivatives(self):
         state = np.array([1.0, 0.0])
         result = lane_emden_rhs(1.0, state, 1)

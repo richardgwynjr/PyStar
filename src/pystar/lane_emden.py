@@ -8,7 +8,7 @@ def lane_emden_rhs(xi, state, n):
     theta, phi = state
 
     dtheta_dxi = phi
-    dphi_dxi = -2 * phi / xi - theta**n
+    dphi_dxi = -2 * phi / xi - max(theta, 0.0)**n
 
     return np.array([dtheta_dxi, dphi_dxi])
 
@@ -38,5 +38,23 @@ def solve_lane_emden(n, xi_max=2.0, h=0.01):
         states[i + 1] = rk4_step(
             derivative, xi[i], states[i], step_size
         )
+
+        # Detect the stellar surface
+        if states[i + 1, 0] <= 0:
+            fraction = states[i, 0] / (
+                states[i, 0] - states[i + 1, 0]
+            )
+
+            xi[i + 1] = xi[i] + fraction * step_size
+
+            states[i + 1] = states[i] + fraction * (
+                states[i + 1] - states[i]
+            )
+
+            states[i + 1, 0] = 0.0
+
+            xi = xi[:i + 2]
+            states = states[:i + 2]
+            break
 
     return xi, states[:, 0], states[:, 1]
