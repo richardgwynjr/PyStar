@@ -1,40 +1,65 @@
 # PyStar
 
-A numerical solver for polytropic stellar structure.
+A Python computational physics tool for modeling
+polytropic stellar structure using the Lane–Emden equation.
 
-## Overview
+## Features
 
-PyStar is a computational physics project that models the
-internal structure of stars using the Lane–Emden equation.
+- Euler and fourth-order Runge–Kutta solvers
+- Stellar surface detection
+- Density, pressure, mass, and radius calculations
+- Stellar profile visualizations
+- Numerical convergence analysis
+- 19 automated validation tests
 
-## Objectives
+## Installation
 
-- Solve the Lane–Emden equation numerically.
-- Implement Euler's method and fourth-order Runge–Kutta.
-- Calculate stellar density, pressure, mass, and radius.
-- Visualize stellar structure.
-- Validate numerical results against analytical solutions.
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install PyStar:
+
+```bash
+python -m pip install .
+```
+
+## Quick Start
+
+```bash
+python examples/stellar_model.py
+```
+
+## Testing
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Dependencies
 
-- Python
 - NumPy
 - Matplotlib
 - SciPy
 
-## Installation
+## Documentation
 
-Install the required libraries:
-
-```bash
-python -m pip install -r requirements.txt
-```
+- [Stellar Theory](docs/theory.md)
+- [Numerical Methods](docs/numerical_methods.md)
+- [User Guide](docs/user_guide.md)
 
 ## Project Status
 
-Currently under development.
+In development.
 
 ## Reference
 
-Gezerlis, A. (2023). Numerical Methods in Physics with
-Python (2nd ed.). Cambridge University Press.
+Gezerlis, A. (2023). Numerical Methods in Physics
+with Python (2nd ed.). Cambridge University Press.
+
+## License
+
+MIT License
