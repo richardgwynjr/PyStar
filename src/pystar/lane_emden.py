@@ -1,0 +1,42 @@
+"""Lane–Emden equation for polytropic stellar models."""
+
+import numpy as np
+from .numerical_methods import rk4_step
+
+def lane_emden_rhs(xi, state, n):
+    """Calculate the Lane–Emden derivatives."""
+    theta, phi = state
+
+    dtheta_dxi = phi
+    dphi_dxi = -2 * phi / xi - theta**n
+
+    return np.array([dtheta_dxi, dphi_dxi])
+
+def initial_conditions(xi, n):
+    """Calculate initial conditions near the stellar center."""
+    theta = 1 - xi**2 / 6 + n * xi**4 / 120
+    phi = -xi / 3 + n * xi**3 / 30
+
+    return np.array([theta, phi])
+
+def solve_lane_emden(n, xi_max=2.0, h=0.01):
+    """Solve the Lane–Emden equation using RK4."""
+    xi_start = 1e-4
+
+    steps = int(np.ceil((xi_max - xi_start) / h))
+    xi = np.linspace(xi_start, xi_max, steps + 1)
+
+    states = np.zeros((steps + 1, 2))
+    states[0] = initial_conditions(xi_start, n)
+
+    def derivative(x, state):
+        return lane_emden_rhs(x, state, n)
+
+    for i in range(steps):
+        step_size = xi[i + 1] - xi[i]
+
+        states[i + 1] = rk4_step(
+            derivative, xi[i], states[i], step_size
+        )
+
+    return xi, states[:, 0], states[:, 1]
