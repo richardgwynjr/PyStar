@@ -53,7 +53,7 @@ python -m unittest discover -s tests
 
 ## Project Status
 
-In development.
+Version 1.0.0 — Completed and scientifically validated within the tested conditions.
 
 ## Reference
 
